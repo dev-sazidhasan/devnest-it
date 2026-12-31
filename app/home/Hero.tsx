@@ -85,6 +85,7 @@ export default function Hero() {
   return (
     <section
       ref={ref}
+      className="hero-section"
       style={{
         position: 'relative', minHeight: '100vh',
         display: 'flex', flexDirection: 'column',
