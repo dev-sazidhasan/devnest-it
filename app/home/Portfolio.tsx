@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
-import { HiArrowRight, HiExternalLink } from 'react-icons/hi';
-import { RiGithubLine } from 'react-icons/ri';
+import { HiArrowRight } from 'react-icons/hi';
 
 const categories = ['All', 'Web', 'Mobile', 'Design', 'Cloud'];
 
@@ -92,6 +91,7 @@ export default function Portfolio() {
         {/* Grid */}
         <motion.div
           variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.1 }}
+          className="responsive-grid"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24 }}
         >
           <AnimatePresence mode="popLayout">
@@ -126,14 +126,9 @@ export default function Portfolio() {
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 18 }}>
                     {p.tags.map(t => <span key={t} style={{ padding: '3px 8px', fontSize: 11, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 6, color: '#6b7280' }}>{t}</span>)}
                   </div>
-                  <div style={{ display: 'flex', gap: 20 }}>
-                    <a href="#contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13, fontWeight: 600, color: '#818cf8', textDecoration: 'none' }}>
-                      <HiExternalLink style={{ fontSize: 12 }} /> View Case Study
-                    </a>
-                    <a href="#contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13, fontWeight: 500, color: '#6b7280', textDecoration: 'none' }}>
-                      <RiGithubLine style={{ fontSize: 14 }} /> Source
-                    </a>
-                  </div>
+                  <a href="#contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13, fontWeight: 600, color: '#818cf8', textDecoration: 'none' }}>
+                    Discuss a similar project <HiArrowRight style={{ fontSize: 12 }} />
+                  </a>
                 </div>
               </motion.div>
             ))}

@@ -2,13 +2,12 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { RiMailLine, RiPhoneLine, RiMapPinLine, RiSendPlaneLine, RiCheckLine } from 'react-icons/ri';
+import { RiMailLine, RiMapPinLine, RiSendPlaneLine, RiCheckLine } from 'react-icons/ri';
 import { HiArrowRight } from 'react-icons/hi';
 
 const contactInfo = [
   { icon: RiMailLine,    label: 'Email Us',  value: 'hello@devnestit.com',  href: 'mailto:hello@devnestit.com', grad: 'linear-gradient(135deg,#6366f1,#8b5cf6)', glow: 'rgba(99,102,241,0.3)' },
-  { icon: RiPhoneLine,   label: 'Call Us',   value: '+880 1800 000 000',     href: 'tel:+8801800000000',         grad: 'linear-gradient(135deg,#06b6d4,#3b82f6)', glow: 'rgba(6,182,212,0.3)' },
-  { icon: RiMapPinLine,  label: 'Find Us',   value: 'Dhaka, Bangladesh',     href: '#',                          grad: 'linear-gradient(135deg,#ec4899,#f43f5e)', glow: 'rgba(236,72,153,0.3)' },
+  { icon: RiMapPinLine,  label: 'Find Us',   value: 'Dhaka, Bangladesh',     href: 'https://www.google.com/maps/search/?api=1&query=Dhaka%2C+Bangladesh', grad: 'linear-gradient(135deg,#ec4899,#f43f5e)', glow: 'rgba(236,72,153,0.3)' },
 ];
 
 const services = ['Web Development','Mobile App','UI/UX Design','Cloud Solutions','AI Integration','Other'];
@@ -37,16 +36,17 @@ const selectStyle = {
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', service: '', budget: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm(p => ({ ...p, [e.target.name]: e.target.value }));
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    await new Promise(r => setTimeout(r, 1500));
-    setLoading(false);
+    const subject = encodeURIComponent(`Project inquiry from ${form.name}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nService: ${form.service || 'Not specified'}\nBudget: ${form.budget || 'Not specified'}\n\n${form.message}`
+    );
+    window.location.href = `mailto:hello@devnestit.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -85,7 +85,7 @@ export default function Contact() {
         </div>
 
         {/* Layout */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 32, alignItems: 'start' }}>
+        <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 32, alignItems: 'start' }}>
 
           {/* Left */}
           <motion.div
@@ -98,7 +98,7 @@ export default function Contact() {
             </div>
 
             {contactInfo.map((item, i) => (
-              <motion.a key={i} href={item.href} whileHover={{ x: 4 }}
+              <motion.a key={i} href={item.href} target={item.label === 'Find Us' ? '_blank' : undefined} rel={item.label === 'Find Us' ? 'noreferrer' : undefined} whileHover={{ x: 4 }}
                 style={{ display: 'flex', alignItems: 'center', gap: 16, ...glassStyle, borderRadius: 16, padding: '16px 20px', textDecoration: 'none', transition: 'all 0.3s' }}
               >
                 <div style={{ width: 46, height: 46, borderRadius: 12, background: item.grad, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: `0 0 18px ${item.glow}` }}>
@@ -130,18 +130,19 @@ export default function Contact() {
             <div style={{ ...glassStyle, borderRadius: 24, padding: 32 }}>
               {submitted ? (
                 <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
+                  role="status"
                   style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '48px 0', textAlign: 'center' }}
                 >
                   <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'linear-gradient(135deg,#10b981,#14b8a6)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 24, boxShadow: '0 0 30px rgba(16,185,129,0.3)' }}>
                     <RiCheckLine style={{ color: '#fff', fontSize: 28 }} />
                   </div>
                   <h3 style={{ fontSize: 22, fontWeight: 700, color: '#fff', marginBottom: 12 }}>Message Sent!</h3>
-                  <p style={{ fontSize: 14, color: '#9ca3af', maxWidth: 280, lineHeight: 1.7 }}>Thanks for reaching out! We'll get back to you within 2 hours.</p>
+                  <p style={{ fontSize: 14, color: '#a7b1c2', maxWidth: 320, lineHeight: 1.7 }}>A draft has been prepared in your email app. Please send it there to complete your inquiry.</p>
                   <button onClick={() => setSubmitted(false)} style={{ marginTop: 24, fontSize: 13, color: '#818cf8', background: 'none', border: 'none', cursor: 'pointer' }}>Send another message</button>
                 </motion.div>
               ) : (
                 <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                  <div className="contact-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                     <div>
                       <label style={{ display: 'block', fontSize: 13, color: '#9ca3af', fontWeight: 500, marginBottom: 8 }}>Your Name *</label>
                       <input type="text" name="name" required value={form.name} onChange={onChange} placeholder="John Doe" style={inputStyle} />
@@ -151,7 +152,7 @@ export default function Contact() {
                       <input type="email" name="email" required value={form.email} onChange={onChange} placeholder="john@example.com" style={inputStyle} />
                     </div>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                  <div className="contact-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                     <div>
                       <label style={{ display: 'block', fontSize: 13, color: '#9ca3af', fontWeight: 500, marginBottom: 8 }}>Service Needed</label>
                       <select name="service" value={form.service} onChange={onChange} style={selectStyle}>
@@ -175,28 +176,19 @@ export default function Contact() {
                     <textarea name="message" required rows={5} value={form.message} onChange={onChange} placeholder="Tell us about your project, goals, and timeline..." style={{ ...inputStyle, resize: 'none' }} />
                   </div>
                   <motion.button
-                    type="submit" disabled={loading}
+                    type="submit"
                     whileHover={{ scale: 1.02, boxShadow: '0 0 40px rgba(99,102,241,0.4)' }}
                     whileTap={{ scale: 0.98 }}
                     style={{
                       width: '100%', padding: '14px 24px', borderRadius: 12,
                       background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-                      color: '#fff', fontWeight: 600, fontSize: 15, border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
+                      color: '#fff', fontWeight: 600, fontSize: 15, border: 'none', cursor: 'pointer',
                       display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                      boxShadow: '0 4px 24px rgba(99,102,241,0.35)', opacity: loading ? 0.7 : 1,
+                      boxShadow: '0 4px 24px rgba(99,102,241,0.25)',
                       transition: 'all 0.3s',
                     }}
                   >
-                    {loading ? (
-                      <>
-                        <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                          style={{ width: 16, height: 16, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', borderRadius: '50%' }}
-                        />
-                        Sending...
-                      </>
-                    ) : (
-                      <><RiSendPlaneLine style={{ fontSize: 16 }} /> Send Message</>
-                    )}
+                    <><RiSendPlaneLine style={{ fontSize: 16 }} /> Prepare Email</>
                   </motion.button>
                 </form>
               )}

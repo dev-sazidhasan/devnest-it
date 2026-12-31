@@ -6,17 +6,17 @@ import { FaFacebookF, FaInstagram, FaGithub, FaLinkedinIn } from 'react-icons/fa
 import { RiCodeSSlashLine } from 'react-icons/ri';
 
 interface DevType {
-  name: string; position: string; imageUrl: string; bio?: string; skills?: string[];
+  name: string; position: string; bio?: string; skills?: string[];
   socials: { facebook?: string; instagram?: string; github?: string; linkedin?: string; };
 }
 
 const developers: DevType[] = [
-  { name: 'Shahir Islam',          position: 'Full Stack Developer',   imageUrl: '/sazid.jpg',   bio: 'Building end-to-end solutions with React, Node.js & cloud architecture.',                  skills: ['React','Node.js','AWS'],          socials: { facebook: '#', instagram: '#', github: '#', linkedin: '#' } },
-  { name: 'Anayet Shorif Shorno',  position: 'Backend Developer',      imageUrl: '/jane.jpg',    bio: 'Architecting scalable APIs and microservices that power modern apps.',                     skills: ['Python','Django','PostgreSQL'],    socials: { github: '#', linkedin: '#' } },
-  { name: 'Sazid Hasan',          position: 'Frontend Developer',     imageUrl: '/john.jpg',    bio: 'Crafting pixel-perfect interfaces with React and modern CSS techniques.',                   skills: ['Next.js','TypeScript','Tailwind'], socials: { facebook: '#', github: '#', linkedin: '#' } },
-  { name: 'Mashkurul Udoy',       position: 'Frontend Developer',     imageUrl: '/emily.jpg',   bio: 'Passionate about creating smooth, accessible, and responsive web experiences.',             skills: ['Vue.js','React','GSAP'],           socials: { instagram: '#', linkedin: '#' } },
-  { name: 'Badhon Krishna Halder', position: 'UI/UX Designer',         imageUrl: '/michael.jpg', bio: 'Turning complex problems into elegant, intuitive user experiences.',                        skills: ['Figma','Prototyping','Research'],  socials: { github: '#', linkedin: '#' } },
-  { name: 'Rakib Islam',           position: 'Mobile App Developer',   imageUrl: '/ashik.jpg',   bio: 'Building high-performance cross-platform apps with Flutter and React Native.',             skills: ['Flutter','React Native','Firebase'], socials: { github: '#', linkedin: '#' } },
+  { name: 'Shahir Islam',          position: 'Full Stack Developer',   bio: 'Building end-to-end solutions with React, Node.js & cloud architecture.',                  skills: ['React','Node.js','AWS'],          socials: { facebook: '#', instagram: '#', github: '#', linkedin: '#' } },
+  { name: 'Anayet Shorif Shorno',  position: 'Backend Developer',      bio: 'Architecting scalable APIs and microservices that power modern apps.',                     skills: ['Python','Django','PostgreSQL'],    socials: { github: '#', linkedin: '#' } },
+  { name: 'Sazid Hasan',          position: 'Frontend Developer',     bio: 'Crafting pixel-perfect interfaces with React and modern CSS techniques.',                   skills: ['Next.js','TypeScript','Tailwind'], socials: { facebook: '#', github: '#', linkedin: '#' } },
+  { name: 'Mashkurul Udoy',       position: 'Frontend Developer',     bio: 'Passionate about creating smooth, accessible, and responsive web experiences.',             skills: ['Vue.js','React','GSAP'],           socials: { instagram: '#', linkedin: '#' } },
+  { name: 'Badhon Krishna Halder', position: 'UI/UX Designer',         bio: 'Turning complex problems into elegant, intuitive user experiences.',                        skills: ['Figma','Prototyping','Research'],  socials: { github: '#', linkedin: '#' } },
+  { name: 'Rakib Islam',           position: 'Mobile App Developer',   bio: 'Building high-performance cross-platform apps with Flutter and React Native.',             skills: ['Flutter','React Native','Firebase'], socials: { github: '#', linkedin: '#' } },
 ];
 
 const grads = [
@@ -52,8 +52,7 @@ function DevCard({ dev, index }: { dev: DevType; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, amount: 0.2 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      style={{ height: 320, cursor: 'pointer', perspective: 1000 }}
-      onClick={() => setFlipped(f => !f)}
+      style={{ height: 320, perspective: 1000 }}
     >
       <motion.div
         animate={{ rotateY: flipped ? 180 : 0 }}
@@ -64,14 +63,21 @@ function DevCard({ dev, index }: { dev: DevType; index: number }) {
         <div style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', ...glassStyle, borderRadius: 20, padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
           {/* Serial */}
           <div style={{ position: 'absolute', top: 14, left: 14, width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: '#fff' }}>{index + 1}</div>
-          <div style={{ position: 'absolute', top: 14, right: 14, fontSize: 11, color: '#4b5563', fontWeight: 500 }}>tap to flip</div>
+          <button
+            type="button"
+            aria-label={`View more about ${dev.name}`}
+            onClick={() => setFlipped(true)}
+            style={{ position: 'absolute', top: 12, right: 12, border: 0, background: 'transparent', color: '#a7b1c2', fontSize: 11, cursor: 'pointer', padding: 6 }}
+          >
+            View profile
+          </button>
 
           {/* Avatar */}
           <div style={{ position: 'relative' }}>
             <div style={{ width: 80, height: 80, borderRadius: 20, background: grad, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', boxShadow: '0 0 24px rgba(99,102,241,0.2)' }}>
-              <img src={dev.imageUrl} alt={dev.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                onError={e => { const t = e.target as HTMLImageElement; t.style.display = 'none'; const p = t.parentElement; if (p) p.innerHTML = `<span style="color:#fff;font-size:28px;font-weight:900">${dev.name[0]}</span>`; }}
-              />
+              <span aria-hidden="true" style={{ color: '#fff', fontSize: 24, fontWeight: 800 }}>
+                {dev.name.split(' ').map(part => part[0]).slice(0, 2).join('')}
+              </span>
             </div>
             <div style={{ position: 'absolute', bottom: -4, right: -4, width: 16, height: 16, borderRadius: '50%', background: '#4ade80', border: '3px solid #050510' }} />
           </div>
@@ -90,6 +96,14 @@ function DevCard({ dev, index }: { dev: DevType; index: number }) {
 
         {/* BACK */}
         <div style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', transform: 'rotateY(180deg)', ...glassStyle, borderRadius: 20, padding: 28, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+          <button
+            type="button"
+            aria-label={`Back to ${dev.name}'s profile card`}
+            onClick={() => setFlipped(false)}
+            style={{ position: 'absolute', top: 12, right: 12, border: 0, background: 'transparent', color: '#a7b1c2', fontSize: 11, cursor: 'pointer', padding: 6 }}
+          >
+            Back
+          </button>
           <div style={{ width: 56, height: 56, borderRadius: 16, background: grad, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <RiCodeSSlashLine style={{ color: '#fff', fontSize: 24 }} />
           </div>
@@ -100,7 +114,7 @@ function DevCard({ dev, index }: { dev: DevType; index: number }) {
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
             {socialConfig.map(({ key, icon: Icon, color, bg, label }) =>
-              dev.socials[key] ? (
+              dev.socials[key] && dev.socials[key] !== '#' ? (
                 <a key={key} href={dev.socials[key]} target="_blank" rel="noopener noreferrer" aria-label={label}
                   onClick={e => e.stopPropagation()}
                   style={{ width: 36, height: 36, borderRadius: 10, background: bg, border: '1px solid rgba(255,255,255,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center', color, textDecoration: 'none', transition: 'all 0.2s' }}
@@ -148,12 +162,12 @@ export default function Developer() {
             style={{ fontSize: 17, color: '#9ca3af', maxWidth: 520, margin: '0 auto' }}
           >
             A passionate team dedicated to building extraordinary things.{' '}
-            <span style={{ color: '#4b5563', fontSize: 13 }}>(Tap a card to flip)</span>
+            <span style={{ color: '#a7b1c2', fontSize: 13 }}>(Select “View profile” to learn more)</span>
           </motion.p>
         </div>
 
         {/* Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
+        <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
           {developers.map((dev, idx) => <DevCard key={dev.name} dev={dev} index={idx} />)}
         </div>
       </div>

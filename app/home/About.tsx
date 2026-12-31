@@ -61,7 +61,7 @@ export default function About() {
         </div>
 
         {/* Two column */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 60, alignItems: 'center', marginBottom: 80 }}>
+        <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 60, alignItems: 'center', marginBottom: 80 }}>
           {/* Left */}
           <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.3 }} transition={{ duration: 0.7 }}>
             <h3 style={{ fontSize: 26, fontWeight: 800, color: '#fff', marginBottom: 20, lineHeight: 1.3 }}>

@@ -1,10 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #050510;
-  --color-foreground: #e2e8f0;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-background: #080b12;
+  --color-foreground: #f1f5f9;
+  --font-geist-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: dark;
+  --page: #080b12;
+  --surface: #0e1420;
+  --surface-raised: #121a29;
+  --border: rgba(148, 163, 184, 0.16);
+  --text-primary: #f1f5f9;
+  --text-secondary: #a7b1c2;
+  --accent: #8b8cf8;
+  --content-width: 1160px;
 }
 
 * {
@@ -13,15 +27,61 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background-color: #050510;
-  color: #e2e8f0;
+  background-color: var(--page);
+  color: var(--text-primary);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  background: var(--page) !important;
+}
+
+main > section[id] {
+  scroll-margin-top: 76px;
+  padding: clamp(76px, 9vw, 112px) clamp(18px, 4vw, 32px) !important;
+  background-color: var(--page) !important;
+}
+
+main > section[id]:nth-of-type(even) {
+  background-color: #0a0f19 !important;
+}
+
+main > section[id] h2 {
+  letter-spacing: -0.045em !important;
+  font-weight: 750 !important;
+}
+
+main > section[id] .contact-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+::selection {
+  color: #fff;
+  background: rgba(99, 102, 241, 0.45);
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
 }
 
 /* =====================
@@ -124,9 +184,33 @@ body {
 input:focus,
 textarea:focus,
 select:focus {
-  outline: none;
   border-color: rgba(99, 102, 241, 0.6) !important;
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+@media (max-width: 640px) {
+  main > section[id] .responsive-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  main > section[id] .contact-form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .hero-scroll {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* =====================

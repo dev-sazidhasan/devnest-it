@@ -65,6 +65,7 @@ export default function Services() {
         {/* Grid */}
         <motion.div
           variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.1 }}
+          className="responsive-grid"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24 }}
         >
           {services.map((s, i) => (

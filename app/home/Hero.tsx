@@ -81,7 +81,6 @@ export default function Hero() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref });
   const y       = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
   return (
     <section
@@ -117,7 +116,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Main content */}
-      <motion.div style={{ y, opacity, position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 16px', maxWidth: 1024, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+      <motion.div style={{ y, position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 16px', maxWidth: 1024, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
 
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
@@ -206,6 +205,7 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <motion.div
+        className="hero-scroll"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
