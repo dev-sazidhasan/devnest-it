@@ -57,12 +57,12 @@ export default function Contact() {
       <div style={{ position: 'absolute', top: '20%', left: 0, width: 320, height: 320, borderRadius: '50%', background: 'rgba(99,102,241,0.07)', filter: 'blur(100px)', pointerEvents: 'none' }} />
       <div style={{ position: 'absolute', bottom: '20%', right: 0, width: 320, height: 320, borderRadius: '50%', background: 'rgba(139,92,246,0.07)', filter: 'blur(100px)', pointerEvents: 'none' }} />
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 1 }}>
+      <div className="section-shell" style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: 60 }}>
+        <div className="section-heading" style={{ textAlign: 'center', marginBottom: 60 }}>
           <motion.div
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.5 }} transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.5 }}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 8, ...glassStyle, borderRadius: 999, padding: '8px 16px', marginBottom: 24, borderColor: 'rgba(236,72,153,0.3)' }}
           >
             <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#f472b6', display: 'inline-block' }} />
@@ -70,17 +70,17 @@ export default function Contact() {
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.4 }} transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.6 }}
             style={{ fontSize: 'clamp(32px, 5vw, 60px)', fontWeight: 900, color: '#fff', marginBottom: 20, letterSpacing: '-1px' }}
           >
-            Start a <span className="gradient-text">Conversation</span>
+            Let’s make a good <span className="gradient-text">start</span>
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.4 }} transition={{ duration: 0.6, delay: 0.1 }}
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.6, delay: 0.1 }}
             style={{ fontSize: 17, color: '#9ca3af', maxWidth: 520, margin: '0 auto' }}
           >
-            Have a project in mind? We'd love to hear about it. Let's build something amazing together.
+            A few details are enough to start a useful conversation.
           </motion.p>
         </div>
 
@@ -89,16 +89,17 @@ export default function Contact() {
 
           {/* Left */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.3 }} transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6 }}
             style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
           >
-            <div style={{ ...glassStyle, borderRadius: 20, padding: 24 }}>
+            <div className="contact-card" style={{ ...glassStyle, borderRadius: 20, padding: 24 }}>
               <h3 style={{ fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 8 }}>Get in touch</h3>
-              <p style={{ fontSize: 13, color: '#9ca3af', lineHeight: 1.7 }}>We typically respond within 2 hours during business days.</p>
+              <p style={{ fontSize: 13, color: '#9ca3af', lineHeight: 1.7 }}>Share a little about what you have in mind. We’ll take it from there.</p>
             </div>
 
             {contactInfo.map((item, i) => (
               <motion.a key={i} href={item.href} target={item.label === 'Find Us' ? '_blank' : undefined} rel={item.label === 'Find Us' ? 'noreferrer' : undefined} whileHover={{ x: 4 }}
+                className="contact-card"
                 style={{ display: 'flex', alignItems: 'center', gap: 16, ...glassStyle, borderRadius: 16, padding: '16px 20px', textDecoration: 'none', transition: 'all 0.3s' }}
               >
                 <div style={{ width: 46, height: 46, borderRadius: 12, background: item.grad, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: `0 0 18px ${item.glow}` }}>
@@ -112,12 +113,12 @@ export default function Contact() {
               </motion.a>
             ))}
 
-            <div style={{ ...glassStyle, borderRadius: 16, padding: '16px 20px', borderColor: 'rgba(74,222,128,0.2)' }}>
+            <div className="contact-card" style={{ ...glassStyle, borderRadius: 16, padding: '16px 20px', borderColor: 'rgba(74,222,128,0.2)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#4ade80' }} />
                 <div>
                   <p style={{ fontSize: 14, color: '#fff', fontWeight: 600 }}>Available for projects</p>
-                  <p style={{ fontSize: 12, color: '#6b7280' }}>Usually responds in &lt; 2 hours</p>
+                  <p style={{ fontSize: 12, color: '#6b7280' }}>Tell us what you’re looking to make.</p>
                 </div>
               </div>
             </div>
@@ -125,9 +126,9 @@ export default function Contact() {
 
           {/* Right — Form */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.3 }} transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6 }}
           >
-            <div style={{ ...glassStyle, borderRadius: 24, padding: 32 }}>
+            <div className="contact-card contact-form-card" style={{ ...glassStyle, borderRadius: 24, padding: 32 }}>
               {submitted ? (
                 <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
                   role="status"
@@ -137,7 +138,7 @@ export default function Contact() {
                     <RiCheckLine style={{ color: '#fff', fontSize: 28 }} />
                   </div>
                   <h3 style={{ fontSize: 22, fontWeight: 700, color: '#fff', marginBottom: 12 }}>Message Sent!</h3>
-                  <p style={{ fontSize: 14, color: '#a7b1c2', maxWidth: 320, lineHeight: 1.7 }}>A draft has been prepared in your email app. Please send it there to complete your inquiry.</p>
+                  <p style={{ fontSize: 14, color: '#a7b1c2', maxWidth: 320, lineHeight: 1.7 }}>Your email app is ready with the details. Send the draft to complete your inquiry.</p>
                   <button onClick={() => setSubmitted(false)} style={{ marginTop: 24, fontSize: 13, color: '#818cf8', background: 'none', border: 'none', cursor: 'pointer' }}>Send another message</button>
                 </motion.div>
               ) : (

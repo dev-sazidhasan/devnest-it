@@ -1,76 +1,42 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { HiArrowRight, HiPlay } from 'react-icons/hi';
-import { RiSparklingFill } from 'react-icons/ri';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { HiArrowDown, HiArrowRight } from 'react-icons/hi';
+import { RiSparkling2Line } from 'react-icons/ri';
 
-const words = ['Innovation', 'Excellence', 'Solutions', 'Future', 'Success'];
+const phrases = ['made to matter', 'built for people', 'ready to grow'];
 
-const stats = [
-  { value: '150+', label: 'Projects Delivered' },
-  { value: '98%',  label: 'Client Satisfaction' },
-  { value: '5+',   label: 'Years Experience' },
-  { value: '24/7', label: 'Support Available' },
+const particles = [
+  { x: '12%', y: '20%', delay: 0 },
+  { x: '22%', y: '72%', delay: 1.2 },
+  { x: '84%', y: '22%', delay: 0.6 },
+  { x: '76%', y: '76%', delay: 1.8 },
+  { x: '91%', y: '51%', delay: 0.9 },
+  { x: '8%', y: '48%', delay: 1.5 },
 ];
 
-interface Particle { id: number; left: number; top: number; duration: number; delay: number; }
-
-function FloatingOrbs() {
-  const [particles, setParticles] = useState<Particle[]>([]);
-
-  useEffect(() => {
-    setParticles(
-      Array.from({ length: 18 }, (_, i) => ({
-        id: i,
-        left: Math.random() * 100,
-        top: Math.random() * 100,
-        duration: 3 + Math.random() * 4,
-        delay: Math.random() * 3,
-      }))
-    );
-  }, []);
-
-  return (
-    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-      {/* Orbs */}
-      <div style={{ position: 'absolute', top: '10%', left: '10%', width: 500, height: 500, borderRadius: '50%', background: 'rgba(99,102,241,0.08)', filter: 'blur(120px)' }} />
-      <div style={{ position: 'absolute', bottom: '10%', right: '10%', width: 400, height: 400, borderRadius: '50%', background: 'rgba(139,92,246,0.08)', filter: 'blur(100px)' }} />
-      <div style={{ position: 'absolute', top: '40%', left: '40%', width: 300, height: 300, borderRadius: '50%', background: 'rgba(6,182,212,0.06)', filter: 'blur(80px)' }} />
-      {/* Grid */}
-      <div className="grid-pattern" style={{ position: 'absolute', inset: 0, opacity: 0.4 }} />
-      {/* Particles */}
-      {particles.map(p => (
-        <motion.div
-          key={p.id}
-          style={{ position: 'absolute', width: 4, height: 4, borderRadius: '50%', background: 'rgba(99,102,241,0.6)', left: `${p.left}%`, top: `${p.top}%` }}
-          animate={{ y: [0, -30, 0], opacity: [0.2, 0.8, 0.2], scale: [1, 1.5, 1] }}
-          transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: 'easeInOut' }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function CyclingWord() {
+function CyclingPhrase() {
   const [index, setIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
-    const t = setInterval(() => setIndex(p => (p + 1) % words.length), 2500);
-    return () => clearInterval(t);
-  }, []);
+    if (reduceMotion) return;
+    const timer = window.setInterval(() => setIndex(current => (current + 1) % phrases.length), 3200);
+    return () => window.clearInterval(timer);
+  }, [reduceMotion]);
+
   return (
-    <span style={{ position: 'relative', display: 'inline-block' }}>
-      <AnimatePresence mode="wait">
+    <span className="hero-phrase gradient-text">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
-          key={words[index]}
-          initial={{ y: 40, opacity: 0, filter: 'blur(10px)' }}
-          animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-          exit={{ y: -40, opacity: 0, filter: 'blur(10px)' }}
-          transition={{ duration: 0.5 }}
-          className="gradient-text"
-          style={{ display: 'inline-block', fontWeight: 900 }}
+          key={phrases[index]}
+          initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          exit={{ opacity: 0, y: -14, filter: 'blur(6px)' }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
         >
-          {words[index]}
+          {phrases[index]}
         </motion.span>
       </AnimatePresence>
     </span>
@@ -78,149 +44,82 @@ function CyclingWord() {
 }
 
 export default function Hero() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref });
-  const y       = useTransform(scrollYProgress, [0, 1], [0, 120]);
-
   return (
-    <section
-      ref={ref}
-      className="hero-section"
-      style={{
-        position: 'relative', minHeight: '100vh',
-        display: 'flex', flexDirection: 'column',
-        alignItems: 'center', justifyContent: 'center',
-        overflow: 'hidden', background: '#050510',
-        width: '100%', boxSizing: 'border-box',
-      }}
-    >
-      <FloatingOrbs />
+    <section className="hero-section" aria-labelledby="hero-title">
+      <div className="hero-atmosphere" aria-hidden="true">
+        <div className="hero-orb hero-orb-one" />
+        <div className="hero-orb hero-orb-two" />
+        <div className="hero-grid grid-pattern" />
+        {particles.map(particle => (
+          <motion.span
+            key={`${particle.x}-${particle.y}`}
+            className="hero-particle"
+            style={{ left: particle.x, top: particle.y }}
+            animate={{ opacity: [0.25, 0.9, 0.25], scale: [0.8, 1.35, 0.8] }}
+            transition={{ duration: 4.5, delay: particle.delay, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        ))}
+      </div>
 
-      {/* Badge */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.6 }}
-        style={{
-          position: 'relative', zIndex: 10, marginBottom: 32,
-          display: 'flex', alignItems: 'center', gap: 8,
-          background: 'rgba(255,255,255,0.04)',
-          backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
-          border: '1px solid rgba(99,102,241,0.3)',
-          borderRadius: 999, padding: '8px 16px',
-          maxWidth: 'calc(100vw - 48px)',
-        }}
-      >
-        <RiSparklingFill style={{ color: '#818cf8', fontSize: 14 }} />
-        <span style={{ fontSize: 13, color: '#d1d5db', fontWeight: 500 }}>Bangladesh's Premier IT Studio</span>
-        <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ade80', display: 'inline-block', animation: 'pulse 2s infinite' }} />
-      </motion.div>
-
-      {/* Main content */}
-      <motion.div style={{ y, position: 'relative', zIndex: 10, textAlign: 'center', padding: '0 16px', maxWidth: 1024, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+      <div className="hero-content">
+        <motion.div
+          className="eyebrow hero-eyebrow"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+        >
+          <RiSparkling2Line aria-hidden="true" />
+          <span>Digital studio · Bangladesh</span>
+        </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 40 }}
+          id="hero-title"
+          className="hero-title"
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          style={{ fontSize: 'clamp(28px, 7vw, 90px)', fontWeight: 900, color: '#fff', lineHeight: 1.15, letterSpacing: '-1px', marginBottom: 16, wordBreak: 'break-word' }}
+          transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
-          We Build Digital <br />
-          <CyclingWord />
+          Thoughtful digital work,
+          <br />
+          <CyclingPhrase />
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 30 }}
+          className="hero-copy"
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          style={{ fontSize: 'clamp(14px, 2.5vw, 20px)', color: '#9ca3af', maxWidth: 640, margin: '0 auto 40px', lineHeight: 1.7, padding: '0 8px' }}
+          transition={{ duration: 0.65, delay: 0.2 }}
         >
-          DevNest IT crafts cutting-edge web, mobile, and cloud solutions that transform your vision into reality. Future-ready tech, delivered today.
+          We help turn ambitious ideas into clear, useful digital products—from the first sketch to the
+          details that make them feel right.
         </motion.p>
 
-        {/* CTA Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          className="hero-actions"
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.6 }}
-          style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 64, padding: '0 16px' }}
+          transition={{ duration: 0.6, delay: 0.32 }}
         >
-          <motion.a
-            href="#services"
-            whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(99,102,241,0.5)' }}
-            whileTap={{ scale: 0.97 }}
-            style={{
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-              padding: '14px 28px', borderRadius: 12,
-              background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-              color: '#fff', fontWeight: 600, fontSize: 15, textDecoration: 'none',
-              boxShadow: '0 4px 24px rgba(99,102,241,0.35)',
-              flex: '1 1 auto', minWidth: 160, maxWidth: 280,
-            }}
-          >
-            Explore Services <HiArrowRight />
-          </motion.a>
-          <motion.a
-            href="#portfolio"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            style={{
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-              padding: '14px 28px', borderRadius: 12,
-              background: 'rgba(255,255,255,0.05)',
-              border: '1px solid rgba(255,255,255,0.15)',
-              color: '#fff', fontWeight: 600, fontSize: 15, textDecoration: 'none',
-              backdropFilter: 'blur(10px)',
-              flex: '1 1 auto', minWidth: 160, maxWidth: 280,
-            }}
-          >
-            <HiPlay style={{ color: '#818cf8' }} /> View Our Work
-          </motion.a>
+          <a className="button-primary" href="#services">
+            Explore our services <HiArrowRight aria-hidden="true" />
+          </a>
+          <a className="button-secondary" href="#about">
+            How we work
+          </a>
         </motion.div>
 
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.8 }}
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12, maxWidth: 700, margin: '0 auto', width: '100%' }}
+        <motion.a
+          className="hero-scroll"
+          href="#about"
+          aria-label="Scroll to learn about DevNest IT"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
         >
-          {stats.map((s, i) => (
-            <motion.div
-              key={i}
-              whileHover={{ scale: 1.05, y: -4 }}
-              style={{
-                background: 'rgba(255,255,255,0.04)',
-                backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255,255,255,0.10)',
-                borderRadius: 16, padding: '20px 16px', textAlign: 'center',
-                transition: 'all 0.3s',
-              }}
-            >
-              <div className="gradient-text" style={{ fontSize: 28, fontWeight: 900, marginBottom: 4 }}>{s.value}</div>
-              <div style={{ fontSize: 12, color: '#6b7280', fontWeight: 500 }}>{s.label}</div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="hero-scroll"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        style={{ position: 'absolute', bottom: 32, left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, zIndex: 10 }}
-      >
-        <span style={{ fontSize: 11, color: '#4b5563', letterSpacing: 3, textTransform: 'uppercase', fontWeight: 500 }}>Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          style={{ width: 22, height: 36, borderRadius: 11, border: '2px solid rgba(75,85,99,0.8)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 6 }}
-        >
-          <div style={{ width: 4, height: 8, borderRadius: 2, background: '#818cf8' }} />
-        </motion.div>
-      </motion.div>
+          <span>Scroll to explore</span>
+          <HiArrowDown aria-hidden="true" />
+        </motion.a>
+      </div>
     </section>
   );
 }

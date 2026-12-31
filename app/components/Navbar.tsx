@@ -95,11 +95,13 @@ export default function Navbar() {
                     padding: '8px 16px', borderRadius: 10,
                     fontSize: 14, fontWeight: 500, textDecoration: 'none',
                     color: activeLink === link.href ? '#fff' : '#9ca3af',
-                    background: activeLink === link.href ? 'rgba(255,255,255,0.1)' : 'transparent',
+                    background: activeLink === link.href
+                      ? theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.07)'
+                      : 'transparent',
                     transition: 'all 0.2s',
                   }}
-                  onMouseEnter={e => { (e.target as HTMLElement).style.color = '#fff'; }}
-                  onMouseLeave={e => { (e.target as HTMLElement).style.color = activeLink === link.href ? '#fff' : '#9ca3af'; }}
+                  onMouseEnter={e => { e.currentTarget.style.color = theme === 'dark' ? '#fff' : '#111827'; }}
+                  onMouseLeave={e => { e.currentTarget.style.color = activeLink === link.href ? (theme === 'dark' ? '#fff' : '#111827') : (theme === 'dark' ? '#9ca3af' : '#526174'); }}
                 >
                   {link.label}
                 </a>

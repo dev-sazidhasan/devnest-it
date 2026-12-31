@@ -30,8 +30,8 @@ export default function Footer() {
                 <RiCodeSSlashLine size={20} />
               </span>
               <span>
-                <span style={{ display: 'block', color: '#f8fafc', fontWeight: 700, fontSize: 17 }}>DevNest</span>
-                <span style={{ display: 'block', marginTop: 2, color: '#a5b4fc', fontSize: 10, letterSpacing: 2.5, textTransform: 'uppercase' }}>IT Solutions</span>
+                <span className="footer-brand-name" style={{ display: 'block', color: '#f8fafc', fontWeight: 700, fontSize: 17 }}>DevNest</span>
+                <span className="footer-brand-tagline" style={{ display: 'block', marginTop: 2, color: '#a5b4fc', fontSize: 10, letterSpacing: 2.5, textTransform: 'uppercase' }}>IT Solutions</span>
               </span>
             </a>
             <p style={{ color: '#a7b1c2', fontSize: 14, lineHeight: 1.8, maxWidth: 310, margin: '0 0 20px' }}>
